@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5/saiyanmuse996/alarm-clock-bribe-20261220/rank.svg)](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5)
 [![reward](https://make.fun/badge/u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5/saiyanmuse996/alarm-clock-bribe-20261220/reward.svg)](https://make.fun/bounty/u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-funniest-one-line-alarm-clock-review-fae747c5)
 
-A five-star verdict for a clock that behaves like a landlord:
-loud at dawn, then happy to rent the morning back nine
-minutes at a time through the snooze button.
+A five-star verdict for a clock with an extradition treaty:
+it finds you rich, famous and rested in a dream, and ships
+you straight back to Tuesday.
 
 ## Running it
 

@@ -1,12 +1,12 @@
 """Reviewing the little tyrant on the nightstand.
 
-It wins every morning, then sells the victory back in
-nine-minute slices to a customer who never learns.
+In the dream I had money, fame and a full night's sleep.
+Then the extradition order arrived, right on schedule.
 """
 
 from pathlib import Path
 
-REVIEW = "Five stars: it screams at dawn like a tiny landlord, then rents me back my dignity in nine-minute snooze installments."
+REVIEW = "Five stars, would rebuy: it tracked me down in a dream where I was rich, famous and rested, and extradited me back to Tuesday."
 MAX_CHARS = 140  # gate ceiling for this review
 
 
