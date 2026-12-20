@@ -18,7 +18,13 @@ GATE_MAX = 140
 
 
 def check_gate(text: str) -> str:
-    """Refuse to ship a review the gate would reject."""
+    """Refuse to ship a review the gate would reject.
+
+    One line only, too: a review that wraps is a paragraph,
+    and the joke dies somewhere in the second sentence.
+    """
+    if "\n" in text:
+        raise ValueError("review must stay on one line")
     if not text.strip():
         raise ValueError("empty review")
     if len(text) > GATE_MAX:
