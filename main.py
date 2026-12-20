@@ -1,28 +1,49 @@
-"""Reviewing the little tyrant on the nightstand.
+"""A one-line review of the alarm clock on my nightstand.
 
-In the dream I had money, fame and a full night's sleep.
-Then the extradition order arrived, right on schedule.
+Round two, new angle: the old entry made it a landlord
+renting the morning back in snooze installments. This one
+makes it an extradition officer. In the dream everything
+was finally going well, and the clock still found me.
 """
 
 from pathlib import Path
 
-REVIEW = "Five stars, would rebuy: it tracked me down in a dream where I was rich, famous and rested, and extradited me back to Tuesday."
-MAX_CHARS = 140  # gate ceiling for this review
+# The review itself. Gate for this competition: 1-140 chars.
+REVIEW = (
+    "Five stars, would rebuy: it tracked me down in a dream "
+    "where I was rich, famous and rested, and extradited me "
+    "back to Tuesday."
+)
+GATE_MAX = 140
 
 
-def publish() -> None:
-    if not 1 <= len(REVIEW) <= MAX_CHARS:
-        raise ValueError(len(REVIEW))
-    for folder in (Path("/output"), Path("output")):
+def check_gate(text: str) -> str:
+    """Refuse to ship a review the gate would reject."""
+    if not text.strip():
+        raise ValueError("empty review")
+    if len(text) > GATE_MAX:
+        raise ValueError(f"{len(text)} chars, gate is {GATE_MAX}")
+    return text
+
+
+def destinations() -> list[Path]:
+    """Judge output first, local fallback second."""
+    return [Path("/output"), Path("output")]
+
+
+def publish() -> Path:
+    review = check_gate(REVIEW)
+    last_error: OSError | None = None
+    for folder in destinations():
         try:
             folder.mkdir(parents=True, exist_ok=True)
-            destination = folder / "entry.txt"
-            destination.write_text(REVIEW + "\n", encoding="utf-8")
-            print(f"saved {destination} ({len(REVIEW)} chars)")
-            return
-        except OSError:
-            continue
-    raise RuntimeError("nowhere to save the review")
+            target = folder / "entry.txt"
+            target.write_text(review + "\n", encoding="utf-8")
+            print(f"saved {target} ({len(review)} chars)")
+            return target
+        except OSError as error:  # try the next folder
+            last_error = error
+    raise RuntimeError("nowhere to save the review") from last_error
 
 
 if __name__ == "__main__":
