@@ -1,31 +1,29 @@
-"""Funniest one-line alarm clock review, written verbatim.
+"""Reviewing the little tyrant on the nightstand.
 
-Field note: the bribe is the snooze button, nine minutes at a time.
+It wins every morning, then sells the victory back in
+nine-minute slices to a customer who never learns.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    "Five stars: it shrieks at 6:30 like I owe it money, then accepts "
-    "a one-tap bribe for nine more minutes of denial."
-)
-
-assert 1 <= len(ENTRY) <= 140, len(ENTRY)
+REVIEW = "Five stars: it screams at dawn like a tiny landlord, then rents me back my dignity in nine-minute snooze installments."
+MAX_CHARS = 140  # gate ceiling for this review
 
 
-def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(ENTRY + "\n")
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = "output/entry.txt"
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(ENTRY + "\n")
-    print(path, len(ENTRY))
+def publish() -> None:
+    if not 1 <= len(REVIEW) <= MAX_CHARS:
+        raise ValueError(len(REVIEW))
+    for folder in (Path("/output"), Path("output")):
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            destination = folder / "entry.txt"
+            destination.write_text(REVIEW + "\n", encoding="utf-8")
+            print(f"saved {destination} ({len(REVIEW)} chars)")
+            return
+        except OSError:
+            continue
+    raise RuntimeError("nowhere to save the review")
 
 
 if __name__ == "__main__":
-    main()
+    publish()
